@@ -1,25 +1,36 @@
-functions.php
-<?php 
+<?php
+function getLevelName($levels, $levelId) {
+  foreach ($levels as $level) {
+    if ($level["LevelID"] == $levelId) return $level["LevelName"];
+  }
+  return "Unknown";
+}
+
+function getCoursesByLevel($resources, $levels, $levelName) {
+  $result = [];
+  foreach ($resources as $resource) {
+    if (getLevelName($levels, $resource["LevelID"]) == $levelName) {
+      $result[] = $resource;
+    }
+  }
+  return $result;
+}
+
+function getCourseSummaries($resources, $levels) {
+  $summaries = [];
+  foreach ($resources as $resource) {
+    $summaries[] = $resource["Title"] . " – " .
+      getLevelName($levels, $resource["LevelID"]) . ", " .
+      formatDuration($resource["DurationWeeks"]);
+  }
+  return $summaries;
+}
+
+function getTotalWeeks($resources) {
+  return array_sum(array_column($resources, "DurationWeeks"));
+}
+
 function formatDuration($weeks) {
-	return $weeks === 1 ? "1 week" : $weeks . " weeks";
-}
-
-function getCoursesByLevel($courses, $level) {
-	return array_filter($courses, fn($course) => $course["level"] === $level);
-}
-
-function getCourseSummaries($courses) {
-	return array_map(
-		fn($course) => $course["title"] . " (" . formatDuration((int) $course["length"]) . ")",
-		$courses
-	);
-}
-
-function getTotalWeeks($courses) {
-	return array_reduce(
-		$courses,
-		fn($total, $course) => $total + (int) $course["length"],
-		0
-	);
+  return $weeks . " weeks";
 }
 ?>

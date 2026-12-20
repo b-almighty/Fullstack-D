@@ -1,52 +1,38 @@
 <?php
-  require_once "functions.php";
+require_once "functions.php";
 
-  $resources = [
-    ["title"=>"Mathematics",
-     "description"=>"Algebra, calculus and statistics notes.",
-     "image"=>"images/math.jpg",
-     "alt"=>"Math formulas on a board",
-     "caption"=>"Mathematics",
-     "level"=>"Beginner",
-     "length"=>"5 weeks"
-    ],
-    ["title"=>"Science",
-     "description"=>"Physics, chemistry and biology resources.",
-     "image"=>"images/science.jpg",
-     "alt"=>"Science lab equipment",
-     "caption"=>"Science",
-     "level"=>"Intermediate",
-     "length"=>"8 weeks"
-    ],
-    ["title"=>"Computer Science",
-     "description"=>"HTML, CSS, Python and more.",
-     "image"=>"images/coding.jpg",
-     "alt"=>"Code on a laptop screen",
-     "caption"=>"Computer Science",
-     "level"=>"Beginner",
-     "length"=>"12 weeks"
-    ],
-    ["title"=>"English Literature",
-     "description"=>"Poetry, novels and essay writing guides.",
-     "image"=>"images/english.jpg",
-     "alt"=>"Stack of classic books",
-     "caption"=>"English Literature",
-     "level"=>"Beginner",
-     "length"=>"6 weeks"
-    ],
-    ["title"=>"Data Analysis",
-     "description"=>"Spreadsheets, charts and intro to statistics tools.",
-     "image"=>"images/data.jpg",
-     "alt"=>"Charts and graphs on a monitor",
-     "caption"=>"Data Analysis",
-     "level"=>"Advanced",
-     "length"=>"10 weeks"
-    ]
-  ];
+$levels = [
+  ["LevelID" => 1, "LevelName" => "Beginner"],
+  ["LevelID" => 2, "LevelName" => "Intermediate"],
+  ["LevelID" => 3, "LevelName" => "Advanced"]
+];
 
-  $beginnerCourses = getCoursesByLevel($resources, "Beginner");
-  $courseSummaries = getCourseSummaries($resources);
-  $totalWeeks      = getTotalWeeks($resources);
+$resources = [
+  ["SubjectID" => 1, "Title" => "Mathematics",
+   "Description" => "Algebra, calculus and statistics notes.",
+   "ImagePath" => "images/math.jpg", "AltText" => "Math formulas on a board",
+   "DurationWeeks" => 5, "LevelID" => 1],
+  ["SubjectID" => 2, "Title" => "Science",
+   "Description" => "Physics, chemistry and biology resources.",
+   "ImagePath" => "images/science.jpg", "AltText" => "Science lab equipment",
+   "DurationWeeks" => 8, "LevelID" => 2],
+  ["SubjectID" => 3, "Title" => "Computer Science",
+   "Description" => "HTML, CSS, Python and more.",
+   "ImagePath" => "images/coding.jpg", "AltText" => "Code on a laptop screen",
+   "DurationWeeks" => 12, "LevelID" => 1],
+  ["SubjectID" => 4, "Title" => "English Literature",
+   "Description" => "Poetry, novels and essay writing guides.",
+   "ImagePath" => "images/english.jpg", "AltText" => "Stack of classic books",
+   "DurationWeeks" => 6, "LevelID" => 1],
+  ["SubjectID" => 5, "Title" => "Data Analysis",
+   "Description" => "Spreadsheets, charts and intro to statistics tools.",
+   "ImagePath" => "images/data.jpg", "AltText" => "Charts and graphs on a monitor",
+   "DurationWeeks" => 10, "LevelID" => 3]
+];
+
+$beginnerCourses = getCoursesByLevel($resources, $levels, "Beginner");
+$courseSummaries = getCourseSummaries($resources, $levels);
+$totalWeeks      = getTotalWeeks($resources);
 ?>
 
 <!DOCTYPE html>
@@ -84,19 +70,19 @@
 
         <!-- Subjects --> 
       </section>
-            <section id="subjects">
+      <section id="subjects">
         <h2>Browse Subjects</h2>
         <div class="card-grid">
           <?php foreach ($resources as $resource): ?>
-            <article class="card">
-              <figure>
-                <img src="<?= $resource["image"] ?>" alt="<?= $resource["alt"] ?>">
-                <figcaption><?= $resource["caption"] ?></figcaption>
-              </figure>
-              <p><?= $resource["description"] ?></p>
-              <a href="#">Explore</a>
-            </article>
-          <?php endforeach; ?>
+  <article class="card">
+    <figure>
+      <img src="<?= $resource["ImagePath"] ?>" alt="<?= $resource["AltText"] ?>">
+      <figcaption><?= $resource["Title"] ?></figcaption>
+    </figure>
+    <p><?= $resource["Description"] ?></p>
+    <a href="#">Explore</a>
+  </article>
+<?php endforeach; ?>
         </div>
       </section>
 
@@ -106,10 +92,10 @@
           <?php foreach ($beginnerCourses as $sub): ?>
             <article class="card">
               <figure>
-                <img src="<?= $sub["image"] ?>" alt="<?= $sub["alt"] ?>">
-                <figcaption><?= $sub["caption"] ?></figcaption>
+                <img src="<?= $sub["ImagePath"] ?>" alt="<?= $sub["AltText"] ?>">
+                <figcaption><?= $sub["Title"] ?></figcaption>
               </figure>
-              <p><?= $sub["description"] ?></p>
+              <p><?= $sub["Description"] ?></p>
               <a href="#">Explore</a>
             </article>
           <?php endforeach; ?>

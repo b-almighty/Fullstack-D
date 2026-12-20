@@ -1,0 +1,3 @@
+Week4/config.php
+Week4/uploads/*
+!week4/uploads/.gitkeep
